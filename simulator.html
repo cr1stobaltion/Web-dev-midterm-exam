@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulator - Omega Sentinel</title>
+    <link rel="stylesheet" href="../src/css/style.css">
+</head>
+<body>
+    <!-- Notification Container -->
+    <div id="notification-container"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <a href="../index.html" style="text-decoration: none; color: white; display: flex; align-items: center; gap: 12px;">
+                    <span class="logo-icon">🛡️</span>
+                    <h1>Omega Sentinel</h1>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="feed.html">Feed</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                    <li><a href="leaderboard.html">Leaderboard</a></li>
+                    <li><a href="labs.html">Labs</a></li>
+                    <li><a href="mission.html">Mission</a></li>
+                    <li><a href="status.html">Status</a></li>
+                    <li><a href="archive.html">Archive</a></li>
+                    <li><a href="store.html">Store</a></li>
+                    <li><a href="simulator.html" style="background-color: rgba(255, 255, 255, 0.15);">Simulator</a></li>
+                </ul>
+            </nav>
+            <div class="user-info">
+                <div class="avatar" id="userAvatar">U</div>
+                <span class="username" id="usernameDisplay">Username</span>
+                <button class="btn btn-outline logout" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="page-header">
+            <h2>Atomization Simulator</h2>
+            <p>Practice identifying and eliminating brainrot content</p>
+        </div>
+
+        <div class="simulator-container">
+            <div class="brainrot-sample card" data-content="Just me and my skibidi rizz going sigma mode in Ohio 💀">
+                <p><strong>Sample Post:</strong> Just me and my skibidi rizz going sigma mode in Ohio 💀</p>
+                <button class="btn btn-danger atomize-btn">Atomize</button>
+            </div>
+
+            <div class="brainrot-sample card" data-content="Fanum tax really got me acting up with this grimace shake">
+                <p><strong>Sample Post:</strong> Fanum tax really got me acting up with this grimace shake</p>
+                <button class="btn btn-danger atomize-btn">Atomize</button>
+            </div>
+
+            <div class="brainrot-sample card" data-content="Only in Ohio would you see someone mewing at a squirrel">
+                <p><strong>Sample Post:</strong> Only in Ohio would you see someone mewing at a squirrel</p>
+                <button class="btn btn-danger atomize-btn">Atomize</button>
+            </div>
+
+            <div class="brainrot-sample card" data-content="This is a thoughtful analysis of current social media trends">
+                <p><strong>Sample Post:</strong> This is a thoughtful analysis of current social media trends</p>
+                <button class="btn btn-primary" style="background: linear-gradient(135deg, var(--success-color), #34d184)">Approve</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Omega Sentinel Industries. All rights reserved.</p>
+            <p>Brainrot content will be reduced to atoms. No exceptions.</p>
+        </div>
+    </footer>
+
+    <script src="../src/js/utils.js"></script>
+    <script src="../src/js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check authentication
+            if (!Auth.checkAuth()) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const currentUser = Auth.getCurrentUser();
+            document.getElementById('usernameDisplay').textContent = currentUser.username;
+            document.getElementById('userAvatar').textContent = currentUser.username.charAt(0).toUpperCase();
+
+            // Setup logout
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                Auth.logout();
+                window.location.href = 'login.html';
+            });
+
+            // Simulator atomize buttons
+            document.querySelectorAll('.atomize-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    const sample = e.target.closest('.brainrot-sample');
+                    sample.classList.add('atomized');
+                    setTimeout(() => {
+                        sample.remove();
+                        Utils.showNotification('Brainrot content atomized!', 'success');
+                    }, 800);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

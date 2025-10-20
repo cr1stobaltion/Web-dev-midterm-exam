@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Omega Sentinel</title>
+    <link rel="stylesheet" href="../src/css/style.css">
+</head>
+<body>
+    <!-- Notification Container -->
+    <div id="notification-container"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <a href="../index.html" style="text-decoration: none; color: white; display: flex; align-items: center; gap: 12px;">
+                    <span class="logo-icon">🛡️</span>
+                    <h1>Omega Sentinel</h1>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="feed.html">Feed</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                    <li><a href="leaderboard.html">Leaderboard</a></li>
+                    <li><a href="labs.html">Labs</a></li>
+                    <li><a href="mission.html">Mission</a></li>
+                </ul>
+            </nav>
+            <div class="user-info">
+                <div class="avatar">G</div>
+                <span class="username">Guest</span>
+                <a href="login.html" class="btn btn-outline">Login</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="page-header">
+            <h2>Join Omega Sentinel</h2>
+            <p>Create your account to start eliminating brainrot</p>
+        </div>
+        <div class="auth-container">
+            <div class="card">
+                <form class="auth-form" id="signup-form">
+                    <div class="form-group">
+                        <label for="signup-username">Username</label>
+                        <input type="text" id="signup-username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-email">Email</label>
+                        <input type="email" id="signup-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <input type="password" id="signup-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-confirm">Confirm Password</label>
+                        <input type="password" id="signup-confirm" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Sign Up</button>
+                </form>
+                <div class="auth-switch">
+                    <p>Already have an account? <a href="login.html">Login</a></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Omega Sentinel Industries. All rights reserved.</p>
+            <p>Brainrot content will be reduced to atoms. No exceptions.</p>
+        </div>
+    </footer>
+
+    <script src="../src/js/utils.js"></script>
+    <script src="../src/js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const signupForm = document.getElementById('signup-form');
+            
+            signupForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = document.getElementById('signup-username').value;
+                const email = document.getElementById('signup-email').value;
+                const password = document.getElementById('signup-password').value;
+                const confirmPassword = document.getElementById('signup-confirm').value;
+                
+                if (password !== confirmPassword) {
+                    Utils.showNotification('Passwords do not match', 'error');
+                    return;
+                }
+                
+                if (Auth.signup(username, email, password)) {
+                    window.location.href = 'feed.html';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Omega Sentinel</title>
+    <link rel="stylesheet" href="../src/css/style.css">
+</head>
+<body>
+    <!-- Notification Container -->
+    <div id="notification-container"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <a href="../index.html" style="text-decoration: none; color: white; display: flex; align-items: center; gap: 12px;">
+                    <span class="logo-icon">🛡️</span>
+                    <h1>Omega Sentinel</h1>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="feed.html">Feed</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                    <li><a href="leaderboard.html">Leaderboard</a></li>
+                    <li><a href="labs.html">Labs</a></li>
+                    <li><a href="mission.html">Mission</a></li>
+                </ul>
+            </nav>
+            <div class="user-info">
+                <div class="avatar">G</div>
+                <span class="username">Guest</span>
+                <a href="signup.html" class="btn btn-outline">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="page-header">
+            <h2>Login to Omega Sentinel</h2>
+            <p>Enter your credentials to access the platform</p>
+        </div>
+        <div class="auth-container">
+            <div class="card">
+                <form class="auth-form" id="login-form">
+                    <div class="form-group">
+                        <label for="login-username">Username</label>
+                        <input type="text" id="login-username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+                <div class="auth-switch">
+                    <p>Don't have an account? <a href="signup.html">Sign up</a></p>
+                </div>
+                <div class="demo-credentials">
+                    <p><strong>Demo Account:</strong> Username: <code>amiel103</code> | Password: <code>sanaolpapapdol</code></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Omega Sentinel Industries. All rights reserved.</p>
+            <p>Brainrot content will be reduced to atoms. No exceptions.</p>
+        </div>
+    </footer>
+
+    <script src="../src/js/utils.js"></script>
+    <script src="../src/js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginForm = document.getElementById('login-form');
+            
+            // Auto-fill demo credentials
+            document.getElementById('login-username').value = 'amiel103';
+            document.getElementById('login-password').value = 'sanaolpapapdol';
+            
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = document.getElementById('login-username').value;
+                const password = document.getElementById('login-password').value;
+                
+                if (Auth.login(username, password)) {
+                    window.location.href = 'feed.html';
+                } else {
+                    Utils.showNotification('Invalid username or password', 'error');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

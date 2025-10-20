@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission - Omega Sentinel</title>
+    <link rel="stylesheet" href="../src/css/style.css">
+</head>
+<body>
+    <!-- Notification Container -->
+    <div id="notification-container"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <a href="../index.html" style="text-decoration: none; color: white; display: flex; align-items: center; gap: 12px;">
+                    <span class="logo-icon">🛡️</span>
+                    <h1>Omega Sentinel</h1>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="feed.html">Feed</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                    <li><a href="leaderboard.html">Leaderboard</a></li>
+                    <li><a href="labs.html">Labs</a></li>
+                    <li><a href="mission.html" style="background-color: rgba(255, 255, 255, 0.15);">Mission</a></li>
+                    <li><a href="status.html">Status</a></li>
+                    <li><a href="archive.html">Archive</a></li>
+                    <li><a href="store.html">Store</a></li>
+                    <li><a href="simulator.html">Simulator</a></li>
+                </ul>
+            </nav>
+            <div class="user-info">
+                <div class="avatar" id="userAvatar">U</div>
+                <span class="username" id="usernameDisplay">Username</span>
+                <button class="btn btn-outline logout" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="page-header">
+            <h2>Our Mission</h2>
+            <p>After the Meme Wars of 2087, Omega Sentinel rose to cleanse the web of brainrot content and restore intellectual discourse.</p>
+        </div>
+
+        <div class="mission-timeline">
+            <div class="timeline-item">
+                <div class="timeline-year">2055</div>
+                <h3>First Neural Moderator Activated</h3>
+                <p>The foundation of Omega Sentinel's content moderation system was established with the first AI-powered neural network designed to identify low-quality content.</p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">2061</div>
+                <h3>Brainrot Containment Act Passed</h3>
+                <p>Global governments recognized the threat of digital brainrot and granted Omega Sentinel authority to enforce content standards.</p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">2073</div>
+                <h3>Atomization Technology Perfected</h3>
+                <p>The revolutionary process of converting brainrot content into harmless atomic particles was successfully implemented across all platforms.</p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">2087</div>
+                <h3>Omega Sentinel Online</h3>
+                <p>The complete Omega Sentinel system went live, providing comprehensive protection against brainrot across the global digital ecosystem.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Omega Sentinel Industries. All rights reserved.</p>
+            <p>Brainrot content will be reduced to atoms. No exceptions.</p>
+        </div>
+    </footer>
+
+    <script src="../src/js/utils.js"></script>
+    <script src="../src/js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check authentication
+            if (!Auth.checkAuth()) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const currentUser = Auth.getCurrentUser();
+            document.getElementById('usernameDisplay').textContent = currentUser.username;
+            document.getElementById('userAvatar').textContent = currentUser.username.charAt(0).toUpperCase();
+
+            // Setup logout
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                Auth.logout();
+                window.location.href = 'login.html';
+            });
+        });
+    </script>
+</body>
+</html>

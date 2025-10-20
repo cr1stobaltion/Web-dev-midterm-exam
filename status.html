@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Status - Omega Sentinel</title>
+    <link rel="stylesheet" href="../src/css/style.css">
+</head>
+<body>
+    <!-- Notification Container -->
+    <div id="notification-container"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <a href="../index.html" style="text-decoration: none; color: white; display: flex; align-items: center; gap: 12px;">
+                    <span class="logo-icon">🛡️</span>
+                    <h1>Omega Sentinel</h1>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="feed.html">Feed</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                    <li><a href="leaderboard.html">Leaderboard</a></li>
+                    <li><a href="labs.html">Labs</a></li>
+                    <li><a href="mission.html">Mission</a></li>
+                    <li><a href="status.html" style="background-color: rgba(255, 255, 255, 0.15);">Status</a></li>
+                    <li><a href="archive.html">Archive</a></li>
+                    <li><a href="store.html">Store</a></li>
+                    <li><a href="simulator.html">Simulator</a></li>
+                </ul>
+            </nav>
+            <div class="user-info">
+                <div class="avatar" id="userAvatar">U</div>
+                <span class="username" id="usernameDisplay">Username</span>
+                <button class="btn btn-outline logout" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="page-header">
+            <h2>System Status Dashboard</h2>
+            <p>Real-time monitoring of Omega Sentinel's critical systems</p>
+        </div>
+
+        <div class="status-grid">
+            <div class="status-item card">
+                <h3>Atomization Reactor</h3>
+                <p><span class="status-indicator status-online"></span> ONLINE</p>
+                <p>Capacity: 98%</p>
+            </div>
+
+            <div class="status-item card">
+                <h3>Neural Network Core</h3>
+                <p><span class="status-indicator status-online"></span> ONLINE</p>
+                <p>Processing: 12.4M posts/sec</p>
+            </div>
+
+            <div class="status-item card">
+                <h3>Quantum Firewall</h3>
+                <p><span class="status-indicator status-online"></span> ONLINE</p>
+                <p>Integrity: 99.9%</p>
+            </div>
+
+            <div class="status-item card">
+                <h3>Content Database</h3>
+                <p><span class="status-indicator status-warning"></span> DEGRADED</p>
+                <p>Sync: 87% complete</p>
+            </div>
+
+            <div class="status-item card">
+                <h3>User Authentication</h3>
+                <p><span class="status-indicator status-online"></span> ONLINE</p>
+                <p>Active sessions: 4.2M</p>
+            </div>
+
+            <div class="status-item card">
+                <h3>Global Distribution</h3>
+                <p><span class="status-indicator status-online"></span> ONLINE</p>
+                <p>Nodes: 247/250 active</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Omega Sentinel Industries. All rights reserved.</p>
+            <p>Brainrot content will be reduced to atoms. No exceptions.</p>
+        </div>
+    </footer>
+
+    <script src="../src/js/utils.js"></script>
+    <script src="../src/js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check authentication
+            if (!Auth.checkAuth()) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const currentUser = Auth.getCurrentUser();
+            document.getElementById('usernameDisplay').textContent = currentUser.username;
+            document.getElementById('userAvatar').textContent = currentUser.username.charAt(0).toUpperCase();
+
+            // Setup logout
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                Auth.logout();
+                window.location.href = 'login.html';
+            });
+        });
+    </script>
+</body>
+</html>
